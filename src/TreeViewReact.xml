@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<widget id="valcon.treeviewreact.TreeViewReact" pluginWidget="true" needsEntityContext="true" offlineCapable="true" supportedPlatform="Web" xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <name>D3 TreeView React</name>
+    <description>Interactive D3 tree view (React version)</description>
+    <icon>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</icon>
+    <properties>
+        <propertyGroup caption="General">
+            <property key="nodes" type="datasource" isList="true" required="true">
+                <caption>Nodes</caption>
+                <description>The list of tree nodes (one object per node).</description>
+            </property>
+            <property key="nameAttr" type="attribute" dataSource="nodes" required="true">
+                <caption>Name attribute</caption>
+                <description>Attribute with the node label.</description>
+                <attributeTypes>
+                    <attributeType name="String" />
+                </attributeTypes>
+            </property>
+            <property key="classNameAttr" type="attribute" dataSource="nodes" required="false">
+                <caption>Class name attribute</caption>
+                <description>Optional attribute used as CSS class on the node.</description>
+                <attributeTypes>
+                    <attributeType name="String" />
+                </attributeTypes>
+            </property>
+            <property key="nodeKeyAttr" type="attribute" dataSource="nodes" required="false">
+                <caption>Node key attribute</caption>
+                <description>Unique, non-empty key for each node, required when drag and drop is enabled.</description>
+                <attributeTypes>
+                    <attributeType name="String" />
+                    <attributeType name="Integer" />
+                    <attributeType name="Long" />
+                </attributeTypes>
+            </property>
+            <property key="parentReference" type="association" dataSource="nodes" selectableObjects="nodes" required="true">
+                <caption>Parent reference</caption>
+                <description>Association from a node to its parent node.</description>
+                <associationTypes>
+                    <associationType name="Reference" />
+                </associationTypes>
+            </property>
+            <property key="showTopParent" type="boolean" defaultValue="true">
+                <caption>Show top parent</caption>
+                <description>When false, the root node is hidden and its children are shown at the top level.</description>
+            </property>
+            <property key="onClickAction" type="action" dataSource="nodes" required="false">
+                <caption>On click action</caption>
+                <description>Executed with the clicked node. When set, collapse/expand on click is disabled.</description>
+            </property>
+            <property key="centralizeOnClick" type="boolean" defaultValue="false">
+                <caption>Centralize on click</caption>
+                <description>Center the view on the clicked node.</description>
+            </property>
+            <property key="verticalTreeView" type="boolean" defaultValue="false">
+                <caption>Indented layout</caption>
+                <description>Show the tree as an indented list instead of a horizontal tree.</description>
+            </property>
+            <property key="nodeShapeRect" type="boolean" defaultValue="false">
+                <caption>Rectangular nodes</caption>
+                <description>Draw nodes as rectangles instead of circles.</description>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Drag and drop">
+            <property key="dragDropEnabled" type="boolean" defaultValue="false">
+                <caption>Drag and drop enabled</caption>
+                <description>Allow re-parenting nodes by dragging them onto another node.</description>
+            </property>
+            <property key="saveButtonText" type="textTemplate" required="false">
+                <caption>Save button text</caption>
+                <description>Caption of the save button, shown when there are unsaved changes.</description>
+                <translations>
+                    <translation lang="en_US">Save</translation>
+                </translations>
+            </property>
+            <property key="saveButtonPosition" type="enumeration" defaultValue="topRight">
+                <caption>Save button position</caption>
+                <description>Position of the Save button.</description>
+                <enumerationValues>
+                    <enumerationValue key="topLeft">Top left</enumerationValue>
+                    <enumerationValue key="topRight">Top right</enumerationValue>
+                    <enumerationValue key="bottomLeft">Bottom left</enumerationValue>
+                    <enumerationValue key="bottomRight">Bottom right</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="undoButtonText" type="textTemplate" required="false">
+                <caption>Undo button text</caption>
+                <description>Optional caption of the undo button.</description>
+            </property>
+            <property key="undoButtonPosition" type="enumeration" defaultValue="topRight">
+                <caption>Undo button position</caption>
+                <description>Position of the Undo button. It appears next to Redo when both use the same position.</description>
+                <enumerationValues>
+                    <enumerationValue key="topLeft">Top left</enumerationValue>
+                    <enumerationValue key="topRight">Top right</enumerationValue>
+                    <enumerationValue key="bottomLeft">Bottom left</enumerationValue>
+                    <enumerationValue key="bottomRight">Bottom right</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="redoButtonText" type="textTemplate" required="false">
+                <caption>Redo button text</caption>
+                <description>Optional caption of the redo button.</description>
+            </property>
+            <property key="redoButtonPosition" type="enumeration" defaultValue="topRight">
+                <caption>Redo button position</caption>
+                <description>Position of the Redo button. It appears next to Undo when both use the same position.</description>
+                <enumerationValues>
+                    <enumerationValue key="topLeft">Top left</enumerationValue>
+                    <enumerationValue key="topRight">Top right</enumerationValue>
+                    <enumerationValue key="bottomLeft">Bottom left</enumerationValue>
+                    <enumerationValue key="bottomRight">Bottom right</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="unsavedChangeText" type="textTemplate" required="false">
+                <caption>Unsaved change text</caption>
+                <description>Tooltip and accessible text for the unsaved change indicator.</description>
+                <translations>
+                    <translation lang="en_US">Unsaved change</translation>
+                </translations>
+            </property>
+            <property key="changesAttribute" type="attribute" required="false">
+                <caption>Changes JSON attribute</caption>
+                <description>Editable string attribute on the context object used to pass changes to the save action.</description>
+                <attributeTypes>
+                    <attributeType name="String" />
+                </attributeTypes>
+            </property>
+            <property key="saveAction" type="action" required="false">
+                <caption>Save action</caption>
+                <description>Required for drag and drop. Read the changes JSON attribute, save the associations, and refresh the nodes.</description>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Controls">
+            <property key="zoomEnabled" type="boolean" defaultValue="true">
+                <caption>Zoom enabled</caption>
+                <description>Show zoom buttons and allow panning the tree.</description>
+            </property>
+            <property key="zoomPosition" type="enumeration" defaultValue="topRight">
+                <caption>Zoom controls position</caption>
+                <description>Position of the zoom controls.</description>
+                <enumerationValues>
+                    <enumerationValue key="topLeft">Top left</enumerationValue>
+                    <enumerationValue key="topRight">Top right</enumerationValue>
+                    <enumerationValue key="bottomLeft">Bottom left</enumerationValue>
+                    <enumerationValue key="bottomRight">Bottom right</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="recenterEnabled" type="boolean" defaultValue="false">
+                <caption>Recenter enabled</caption>
+                <description>Show a recenter button after the tree is panned, when zoom is enabled.</description>
+            </property>
+            <property key="recenterText" type="textTemplate" required="false">
+                <caption>Recenter button text</caption>
+                <description>Optional caption of the recenter button.</description>
+            </property>
+            <property key="recenterPosition" type="enumeration" defaultValue="topRight">
+                <caption>Recenter button position</caption>
+                <description>Position of the recenter button.</description>
+                <enumerationValues>
+                    <enumerationValue key="topLeft">Top left</enumerationValue>
+                    <enumerationValue key="topRight">Top right</enumerationValue>
+                    <enumerationValue key="bottomLeft">Bottom left</enumerationValue>
+                    <enumerationValue key="bottomRight">Bottom right</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="collapseExpandAllEnabled" type="boolean" defaultValue="true">
+                <caption>Collapse/expand all enabled</caption>
+                <description>Show the collapse all and expand all buttons.</description>
+            </property>
+            <property key="collapseAllText" type="textTemplate" required="false">
+                <caption>Collapse all text</caption>
+                <description>Caption of the collapse all button.</description>
+                <translations>
+                    <translation lang="en_US">Collapse all</translation>
+                </translations>
+            </property>
+            <property key="collapseAllPosition" type="enumeration" defaultValue="topLeft">
+                <caption>Collapse all button position</caption>
+                <description>Position of the Collapse all button. It appears next to Expand all when both use the same position.</description>
+                <enumerationValues>
+                    <enumerationValue key="topLeft">Top left</enumerationValue>
+                    <enumerationValue key="topRight">Top right</enumerationValue>
+                    <enumerationValue key="bottomLeft">Bottom left</enumerationValue>
+                    <enumerationValue key="bottomRight">Bottom right</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="expandAllText" type="textTemplate" required="false">
+                <caption>Expand all text</caption>
+                <description>Caption of the expand all button.</description>
+                <translations>
+                    <translation lang="en_US">Expand all</translation>
+                </translations>
+            </property>
+            <property key="expandAllPosition" type="enumeration" defaultValue="topLeft">
+                <caption>Expand all button position</caption>
+                <description>Position of the Expand all button. It appears next to Collapse all when both use the same position.</description>
+                <enumerationValues>
+                    <enumerationValue key="topLeft">Top left</enumerationValue>
+                    <enumerationValue key="topRight">Top right</enumerationValue>
+                    <enumerationValue key="bottomLeft">Bottom left</enumerationValue>
+                    <enumerationValue key="bottomRight">Bottom right</enumerationValue>
+                </enumerationValues>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Layout">
+            <property key="viewerWidth" type="integer" defaultValue="1000">
+                <caption>Viewer width</caption>
+                <description>Width of the viewer in pixels.</description>
+            </property>
+            <property key="viewerHeight" type="integer" defaultValue="500">
+                <caption>Viewer height</caption>
+                <description>Height of the viewer in pixels.</description>
+            </property>
+            <property key="verticalNodeDistance" type="integer" defaultValue="50">
+                <caption>Vertical node distance</caption>
+                <description>Vertical space between sibling nodes in pixels.</description>
+            </property>
+            <property key="horizontalNodeDistance" type="integer" defaultValue="8">
+                <caption>Horizontal node distance</caption>
+                <description>Horizontal spacing factor between levels (multiplied by 20 px).</description>
+            </property>
+            <property key="duration" type="integer" defaultValue="750">
+                <caption>Animation duration</caption>
+                <description>Transition duration in milliseconds.</description>
+            </property>
+            <property key="enableLinks" type="boolean" defaultValue="true">
+                <caption>Enable links</caption>
+                <description>Draw the links between nodes.</description>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Styling">
+            <property key="backgroundColor" type="string" defaultValue="transparent">
+                <caption>Background color</caption>
+                <description>CSS color of the viewer background.</description>
+            </property>
+            <property key="fontColor" type="string" defaultValue="#063c2a">
+                <caption>Font color</caption>
+                <description>CSS color of the node labels.</description>
+            </property>
+            <property key="fontSize" type="integer" defaultValue="10">
+                <caption>Font size</caption>
+                <description>Font size of the node labels in pixels.</description>
+            </property>
+            <property key="nodeRadius" type="integer" defaultValue="5">
+                <caption>Node radius</caption>
+                <description>Radius of the nodes in pixels.</description>
+            </property>
+            <property key="parentCollapsedColor" type="string" defaultValue="#063c2a">
+                <caption>Collapsed parent color</caption>
+                <description>Fill color of collapsed nodes with children.</description>
+            </property>
+            <property key="parentExpandedColor" type="string" defaultValue="#8cf458">
+                <caption>Expanded parent color</caption>
+                <description>Fill color of expanded nodes with children.</description>
+            </property>
+            <property key="childExpandedColor" type="string" defaultValue="#ffffff">
+                <caption>Leaf color</caption>
+                <description>Fill color of nodes without children.</description>
+            </property>
+            <property key="nodeStrokeColor" type="string" defaultValue="#063c2a">
+                <caption>Node stroke color</caption>
+                <description>Stroke color of the nodes.</description>
+            </property>
+            <property key="nodeStrokeWidth" type="string" defaultValue="1.5px">
+                <caption>Node stroke width</caption>
+                <description>Stroke width of the nodes, including unit (for example 1.5px).</description>
+            </property>
+            <property key="linkStrokeColor" type="string" defaultValue="#cccccc">
+                <caption>Link stroke color</caption>
+                <description>Stroke color of the links.</description>
+            </property>
+            <property key="ghostNodeColor" type="string" defaultValue="#AA112D">
+                <caption>Drop target color</caption>
+                <description>Color of the drop target highlight while dragging.</description>
+            </property>
+        </propertyGroup>
+    </properties>
+</widget>

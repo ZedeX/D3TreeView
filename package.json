@@ -1,0 +1,51 @@
+{
+  "name": "d3treeview-react",
+  "widgetName": "TreeViewReact",
+  "packagePath": "valcon",
+  "config": {
+    "projectPath": "..\\.."
+  },
+  "version": "3.0.0",
+  "description": "React version of the D3 TreeView widget for Mendix 10",
+  "copyright": "",
+  "license": "Apache-2.0",
+  "author": "",
+  "private": true,
+  "scripts": {
+    "build": "pluggable-widgets-tools build:web",
+    "dev": "pluggable-widgets-tools start:server",
+    "start": "pluggable-widgets-tools start:server",
+    "lint": "eslint src --ext .ts,.tsx",
+    "release": "pluggable-widgets-tools release:web",
+    "test": "pluggable-widgets-tools test:unit:web",
+    "typescript": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@mendix/pluggable-widgets-tools": "^10.0.0",
+    "@types/d3": "^7.4.3",
+    "@typescript-eslint/eslint-plugin": "^8.59.0",
+    "@typescript-eslint/parser": "^8.59.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "d3": "^7.9.0"
+  },
+  "marketplace": {
+    "minimumMXVersion": "10.6.0"
+  },
+  "overrides": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "@types/react": "18.2.0",
+    "@types/react-dom": "18.2.0"
+  },
+  "resolutions": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "@types/react": "18.2.0",
+    "@types/react-dom": "18.2.0"
+  }
+}

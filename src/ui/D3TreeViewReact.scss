@@ -1,0 +1,196 @@
+.d3tv-container {
+    position: relative;
+    font-family: sans-serif;
+
+    .d3tv-viewer {
+        max-width: 100%;
+        outline: 1px solid;
+        outline-offset: -1px;
+    }
+
+    .d3tv-error,
+    .d3tv-warning {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .d3tv-canvas {
+        position: relative;
+    }
+
+    .d3tv-svg {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        user-select: none;
+    }
+
+    .d3tv-corner {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        pointer-events: none;
+
+        .mx-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            min-width: 36px;
+            min-height: 36px;
+            padding: 7px 12px;
+            border: 1px solid #063c2a;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: none;
+            color: #063c2a;
+            font-family: "Funnel Display", system-ui, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 20px;
+
+            &:not(:disabled) {
+                cursor: pointer;
+                pointer-events: auto;
+            }
+
+            &:hover:not(:disabled) {
+                border-color: #666;
+                background: #f0efeb;
+                color: #666;
+            }
+
+            &:focus-visible {
+                outline: 2px solid #026447;
+                outline-offset: 2px;
+            }
+
+            &.d3tv-dark-button {
+                background: #063c2a;
+                color: #fff;
+            }
+
+            &.d3tv-save-button,
+            &.d3tv-recenter-button {
+                border-color: #8cf458;
+                background: #8cf458;
+                color: #063c2a;
+
+                &:hover:not(:disabled) {
+                    border-color: #071800;
+                    background: #071800;
+                    color: #fff;
+                }
+            }
+
+            &:disabled {
+                border-color: #c1c9c1;
+                background: #f0efeb;
+                color: #68756c;
+                cursor: not-allowed;
+                opacity: 1;
+            }
+        }
+    }
+
+    .d3tv-zoom-controls,
+    .d3tv-history-controls,
+    .d3tv-tree-controls {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .d3tv-corner-topLeft,
+    .d3tv-corner-topRight {
+        top: 8px;
+    }
+
+    .d3tv-corner-bottomLeft,
+    .d3tv-corner-bottomRight {
+        bottom: 8px;
+    }
+
+    .d3tv-corner-topLeft,
+    .d3tv-corner-bottomLeft {
+        left: 8px;
+        align-items: flex-start;
+    }
+
+    .d3tv-corner-topRight,
+    .d3tv-corner-bottomRight {
+        right: 8px;
+        align-items: flex-end;
+
+        .d3tv-zoom-controls,
+        .d3tv-history-controls,
+        .d3tv-tree-controls {
+            flex-direction: row-reverse;
+        }
+    }
+
+    .d3tv-button-icon {
+        flex: none;
+        width: 1em;
+        height: 1em;
+        margin-right: 0.35em;
+        vertical-align: middle;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .d3tv-icon-only .d3tv-button-icon {
+        margin-right: 0;
+    }
+
+    .d3tv-tooltip {
+        position: absolute;
+        z-index: 1;
+        box-sizing: border-box;
+        width: max-content;
+        max-width: 100%;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: #000;
+        color: #fff;
+        font-size: 12px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+        pointer-events: none;
+        visibility: hidden;
+        transform: translateY(-100%);
+    }
+
+    .d3tv-unsaved-marker {
+        flex: none;
+        pointer-events: all;
+
+        circle {
+            fill: #a85b00;
+            stroke: #fff;
+            stroke-width: 1px;
+        }
+
+        path {
+            fill: none;
+            stroke: #fff;
+            stroke-width: 1.5px;
+            stroke-linecap: round;
+        }
+    }
+
+    .d3tv-node {
+        cursor: pointer;
+
+        text {
+            font-family: sans-serif;
+        }
+    }
+}
